@@ -1,0 +1,20 @@
+[
+  {
+    "secret": "3f8Jx_wq-Rk2ZpLm9VtYc0aB7nHs4dGe1uQoXiTyWlE",
+    "timestamp": "1765530000",
+    "body": "{\"event\":\"order.status_changed\",\"event_id\":\"6f1c0a3e-1b7e-4f43-9d8e-2a7c1e0f55b1\",\"id\":1042,\"order_id\":1042,\"reference\":\"XKBKNABJK\",\"current_state\":2,\"previous_state\":10,\"shop\":{\"id_shop\":1,\"url\":\"https://magazin.ro/\"}}",
+    "signature": "sha256=wHV6p3VOOX929+hVR7uXhWSyFkN2uT4FBztPTE9TMF4="
+  },
+  {
+    "secret": "secret",
+    "timestamp": "1765530301",
+    "body": "{\"event\":\"ping\",\"note\":\"Brașov — ăîșțâ\"}",
+    "signature": "sha256=XEUmFLILkzpKrRdyjlFuHiDUtF3NU+UoYxuqIEo37AI="
+  },
+  {
+    "secret": "k",
+    "timestamp": "0",
+    "body": "",
+    "signature": "sha256=a0pLizxA8ej1Oj02aC5fmfetKsHfHJPf4zbzKRZ2Qec="
+  }
+]
