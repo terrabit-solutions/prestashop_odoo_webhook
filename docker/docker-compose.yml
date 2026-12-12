@@ -1,0 +1,55 @@
+# Local test shops for tbodoowebhook: PrestaShop 8.2 (http://localhost:8082) and 9.0 (http://localhost:8090).
+# Test-only credentials. The module folder is mounted, so code changes apply at once.
+# Odoo on the host is reached as http://odoo.test:<port> (a .test host may use plain http).
+#
+#   docker compose -f docker/docker-compose.yml up -d
+#   back office: http://localhost:8082/admin-dev  (demo@terrabit.test / Demo-tbodoo-2026)
+
+x-ps-env: &ps-env
+  DB_SERVER: db
+  DB_USER: root
+  DB_PASSWD: tbodoo
+  PS_INSTALL_AUTO: "1"
+  PS_FOLDER_ADMIN: admin-dev
+  PS_FOLDER_INSTALL: install-dev
+  PS_LANGUAGE: ro
+  PS_COUNTRY: RO
+  PS_DEV_MODE: "0"
+  ADMIN_MAIL: demo@terrabit.test
+  ADMIN_PASSWD: Demo-tbodoo-2026
+
+services:
+  db:
+    image: mariadb:10.11
+    environment:
+      MARIADB_ROOT_PASSWORD: tbodoo
+    volumes:
+      - db:/var/lib/mysql
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+
+  ps8:
+    image: prestashop/prestashop:8.2
+    depends_on: [db]
+    ports: ["8082:80"]
+    environment:
+      <<: *ps-env
+      DB_NAME: ps8
+      PS_DOMAIN: localhost:8082
+    extra_hosts: ["odoo.test:host-gateway"]
+    volumes:
+      - ../tbodoowebhook:/var/www/html/modules/tbodoowebhook
+
+  ps9:
+    image: prestashop/prestashop:9.0
+    depends_on: [db]
+    ports: ["8090:80"]
+    environment:
+      <<: *ps-env
+      DB_NAME: ps9
+      PS_DOMAIN: localhost:8090
+    extra_hosts: ["odoo.test:host-gateway"]
+    volumes:
+      - ../tbodoowebhook:/var/www/html/modules/tbodoowebhook
+
+volumes:
+  db:

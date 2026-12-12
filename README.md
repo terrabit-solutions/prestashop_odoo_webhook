@@ -87,5 +87,25 @@ tools/build.sh                 # dist/tbodoowebhook-<version>.zip
 python3 tools/extract_strings.py ro   # translations/ro.php from tools/i18n/ro.json
 ```
 
+### Local test shops (Docker)
+
+`docker/docker-compose.yml` starts PrestaShop 8.2 (http://localhost:8082) and 9.0
+(http://localhost:8090) with demo data and this module folder mounted; back office at
+`/admin-dev`, test login in the compose file. Odoo on the host is `http://odoo.test:<port>`.
+
+```
+docker compose -f docker/docker-compose.yml up -d        # first start: ~5 min
+docker compose -f docker/docker-compose.yml exec -u www-data ps8 php bin/console prestashop:module install tbodoowebhook
+docker compose -f docker/docker-compose.yml cp docker/setup_shop.php ps8:/tmp/
+docker compose -f docker/docker-compose.yml exec -u www-data ps8 php /tmp/setup_shop.php <odoo token> <odoo secret>
+docker compose -f docker/docker-compose.yml cp docker/ps_actions.php ps8:/tmp/
+docker compose -f docker/docker-compose.yml exec -u www-data ps8 php /tmp/ps_actions.php order   # or: state <id> <status>, queue
+```
+
+Run the scripts as `www-data`: as root they leave cache files the back office cannot write
+(HTTP 500). `setup_shop.php` enables the webservice with a key for the Odoo backend
+(`TBODOOTESTWSKEY…8` / `…9`, location `http://localhost:8082/api`). The Apache images run
+mod_php, so deliveries go through the cron, not right after the response.
+
 The signature vectors in `tests/signature_vectors.json` are computed with the algorithm of
 `prestashop_check_web_hook_access` in `deltatech_marketplace_prestashop`.
