@@ -58,7 +58,11 @@ In PrestaShop, **Configure** on the module:
 | New orders / Order status changes | Yes |
 | Only these statuses | empty = all; Odoo filters new orders with its own *Import Orders With Status* |
 
+![Module configuration: Odoo URL, security token and webhook secret](docs/screenshots/01_configuration.png)
+
 Click **Send a test to Odoo**: a signed `ping` must come back accepted.
+
+![The signed test accepted by Odoo](docs/screenshots/02_test_ping.png)
 
 Then add the cron line shown on the page to the crontab of the server, for example:
 
@@ -66,12 +70,22 @@ Then add the cron line shown on the page to the crontab of the server, for examp
 */2 * * * * curl -fsS "https://shop.example.com/module/tbodoowebhook/cron?token=..." >/dev/null
 ```
 
+![The cron line to copy into the crontab of the server](docs/screenshots/04_cron.png)
+
 The PrestaShop cron service was shut down in December 2025, so use the server crontab
 (or the scheduler of the hosting panel). In maintenance mode, whitelist the IP of the
 server running the cron.
 
 **Multistore**: settings are saved for the shop selected in the shop context; each shop can
 point to its own Odoo backend. The cron URL serves all shops.
+
+## Delivery log
+
+The configuration page ends with the log of deliveries: event, order, status, attempts, HTTP code
+and the answer of Odoo. **Resend** sends one row again at once; **Retry all failed** puts every
+failed row back in the queue, for example after fixing the token or the secret.
+
+![Delivery log with a failed delivery: Retry all failed and Resend](docs/screenshots/03_delivery_log.png)
 
 ## Odoo version mismatch
 
@@ -85,6 +99,7 @@ secret, or neither.
 php tests/signature_test.php   # signature matches the Odoo check
 tools/build.sh                 # dist/tbodoowebhook-<version>.zip
 python3 tools/extract_strings.py ro   # translations/ro.php from tools/i18n/ro.json
+python tools/readme_screenshots.py    # docs/screenshots/ from the Docker shop (PrestaShop 9.0)
 ```
 
 ### Local test shops (Docker)
