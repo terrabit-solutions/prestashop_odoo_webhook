@@ -6,7 +6,7 @@ webhooks of its own; without this module Odoo only sees orders when its cron pol
 PrestaShop API, and misses the status changes of orders it already imported.
 
 - PrestaShop **1.7.8, 8.x, 9.x** · PHP **7.1 – 8.4** · PHP `curl` extension
-- Odoo side: `deltatech_marketplace_prestashop` **19.0.0.9.0** or later
+- Odoo side: `deltatech_marketplace_prestashop` **19.0.0.9.0** or later on Odoo 19, **20.0.0.9.0** or later on Odoo 20
 - Licence: MIT
 
 ## How it works
